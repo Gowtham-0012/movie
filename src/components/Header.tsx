@@ -1,0 +1,7 @@
+import { Search, Shuffle, Menu, X, Clapperboard } from 'lucide-react';
+import { useState } from 'react';
+export function Header({ active, setActive, onSearch, onSurprise }: { active:string; setActive:(s:string)=>void; onSearch:()=>void; onSurprise:()=>void }) {
+  const [open,setOpen]=useState(false); const links=['Discover','Recommendations','Watchlist','About'];
+  const go=(name:string)=>{setActive(name);setOpen(false);document.getElementById(name==='Discover'?'top':name.toLowerCase())?.scrollIntoView({behavior:'smooth'});};
+  return <header className="site-header"><div className="nav-shell"><button className="brand" onClick={()=>go('Discover')}><span className="brand-mark"><Clapperboard size={19}/></span><span>ciNeganG<span className="brand-period">.</span></span></button><nav className={`nav-links ${open?'nav-open':''}`}>{links.map(link=><button className={active===link?'active':''} key={link} onClick={()=>go(link)}>{link}</button>)}<div className="mobile-nav-actions"><button onClick={()=>{onSearch();setOpen(false)}}><Search size={16}/> Search</button><button onClick={()=>{onSurprise();setOpen(false)}}><Shuffle size={16}/> Surprise me</button></div></nav><div className="nav-actions"><button className="search-icon" aria-label="Search movies" onClick={onSearch}><Search size={18}/></button><button className="surprise-button" onClick={onSurprise}><Shuffle size={15}/> Surprise me</button></div><button className="mobile-menu icon-button" aria-label="Toggle menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header>;
+}
